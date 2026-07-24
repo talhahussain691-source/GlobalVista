@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalVista — Explore the World With Confidence | AI Travel Planner</title>
+  <meta name="description" content="Seamless global travel planning, personalized experiences, and trusted booking for flights, hotels, cars, and cruises — all in one place.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome / SVG Icons support -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> <strong>NEW:</strong> Next-Gen AI Travel Assistant is live! Get instant personalized itineraries.</span>
+      <div class="top-bar-actions">
+        <select id="currency-select" class="top-select" aria-label="Select Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+        <span class="divider">|</span>
+        <a href="#contact" class="top-link"><i class="fa-solid fa-headset"></i> Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="header">
+    <div class="container header-container">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-earth-americas"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">GlobalVista</span>
+          <span class="brand-tagline">Your Journey, Our Expertise</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#destinations" class="nav-link">Destinations</a></li>
+          <li><a href="#packages" class="nav-link">Packages</a></li>
+          <li><a href="#ai-planner" class="nav-link">AI Planner</a></li>
+          <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="header-actions">
+        <button class="btn-icon-wishlist" id="wishlist-btn" title="Saved Destinations">
+          <i class="fa-regular fa-heart"></i>
+          <span class="wishlist-badge" id="wishlist-count">0</span>
+        </button>
+        <button class="btn-primary btn-sign-in" id="sign-in-btn">Sign In</button>
+        <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg-wrapper">
+      <img src="images/hero_bg.jpg" alt="Global Vista Earth & World Landmarks Panorama" class="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <!-- AI Badge -->
+      <div class="hero-badge">
+        <span class="sparkle-icon">✨</span> AI-POWERED TRAVEL PLANNER
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="hero-title">Explore the World<br>With Confidence</h1>
+
+      <!-- Hero Subtitle -->
+      <p class="hero-subtitle">
+        Seamless global travel planning, personalized experiences, and trusted booking — all in one place.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="hero-cta-group">
+        <a href="#widget" class="btn-hero-primary">Start Your Journey <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#destinations" class="btn-hero-secondary"><i class="fa-solid fa-compass"></i> View Destinations →</a>
+      </div>
+
+      <!-- Glassmorphic Search & AI Widget -->
+      <div class="hero-widget-glass" id="widget">
+        <!-- Service Tabs -->
+        <div class="widget-tabs" role="tablist">
+          <button class="widget-tab active" data-tab="flights" role="tab" aria-selected="true">
+            <i class="fa-solid fa-plane"></i> Flights
+          </button>
+          <button class="widget-tab" data-tab="hotels" role="tab" aria-selected="false">
+            <i class="fa-solid fa-hotel"></i> Hotels
+          </button>
+          <button class="widget-tab" data-tab="cars" role="tab" aria-selected="false">
+            <i class="fa-solid fa-car"></i> Cars
+          </button>
+          <button class="widget-tab" data-tab="cruises" role="tab" aria-selected="false">
+            <i class="fa-solid fa-ship"></i> Cruises
+          </button>
+        </div>
+
+        <!-- Dynamic Form Row -->
+        <form id="travel-search-form" class="widget-search-form">
+          <div class="form-grid">
+            <!-- From Field -->
+            <div class="input-group">
+              <label for="input-from" id="label-from">From</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-location-dot input-icon"></i>
+                <input type="text" id="input-from" value="New York, USA" placeholder="Departure city">
+              </div>
+            </div>
+
+            <!-- Swap Button -->
+            <button type="button" class="btn-swap-location" id="btn-swap" title="Swap From and To locations">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+
+            <!-- To Field -->
+            <div class="input-group">
+              <label for="input-to" id="label-to">To</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-plane-arrival input-icon"></i>
+                <input type="text" id="input-to" value="Anywhere" placeholder="Destination city or country">
+              </div>
+            </div>
+
+            <!-- Depart Field -->
+            <div class="input-group">
+              <label for="input-depart">Depart</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-calendar input-icon"></i>
+                <input type="date" id="input-depart" value="2025-05-24">
+              </div>
+            </div>
+
+            <!-- Return Field -->
+            <div class="input-group">
+              <label for="input-return">Return</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-calendar-check input-icon"></i>
+                <input type="date" id="input-return" value="2025-05-31">
+              </div>
+            </div>
+
+            <!-- Travelers Field -->
+            <div class="input-group">
+              <label for="input-travelers">Travelers</label>
+              <div class="input-wrapper select-wrapper">
+                <i class="fa-solid fa-user-group input-icon"></i>
+                <select id="input-travelers">
+                  <option value="1 Adult">1 Adult</option>
+                  <option value="2 Adults, 1 Child" selected>2 Adults, 1 Child</option>
+                  <option value="2 Adults">2 Adults</option>
+                  <option value="Family (4+)">Family (4+)</option>
+                  <option value="Group (6+)">Group (6+)</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="input-group btn-search-container">
+              <button type="submit" class="btn-widget-search">
+                Search <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- AI Suggestions Sub-Section inside Widget -->
+        <div class="ai-suggestions-section">
+          <div class="ai-suggestions-header">
+            <div class="ai-title-wrap">
+              <span class="sparkle-sm">✨</span>
+              <h3>AI SUGGESTIONS FOR YOU</h3>
+            </div>
+            <a href="#destinations" class="see-more-link">See more ideas <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <!-- Cards Carousel / Grid -->
+          <div class="ai-cards-grid">
+            <!-- Card 1: Bali -->
+            <div class="ai-card" data-id="bali">
+              <div class="ai-card-img-wrap">
+                <img src="images/bali.jpg" alt="Bali, Indonesia">
+                <button class="wishlist-toggle-btn" aria-label="Favorite Bali" data-name="Bali, Indonesia">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="ai-card-info">
+                <h4>Bali, Indonesia</h4>
+                <div class="ai-card-price">from <span class="price-val" data-base-price="899">$899</span></div>
+              </div>
+            </div>
+
+            <!-- Card 2: Santorini -->
+            <div class="ai-card" data-id="santorini">
+              <div class="ai-card-img-wrap">
+                <img src="images/santorini.jpg" alt="Santorini, Greece">
+                <button class="wishlist-toggle-btn" aria-label="Favorite Santorini" data-name="Santorini, Greece">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="ai-card-info">
+                <h4>Santorini, Greece</h4>
+                <div class="ai-card-price">from <span class="price-val" data-base-price="1299">$1,299</span></div>
+              </div>
+            </div>
+
+            <!-- Card 3: Dubai -->
+            <div class="ai-card" data-id="dubai">
+              <div class="ai-card-img-wrap">
+                <img src="images/dubai.jpg" alt="Dubai, UAE">
+                <button class="wishlist-toggle-btn" aria-label="Favorite Dubai" data-name="Dubai, UAE">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="ai-card-info">
+                <h4>Dubai, UAE</h4>
+                <div class="ai-card-price">from <span class="price-val" data-base-price="1099">$1,099</span></div>
+              </div>
+            </div>
+
+            <!-- Card 4: Maldives -->
+            <div class="ai-card" data-id="maldives">
+              <div class="ai-card-img-wrap">
+                <img src="images/maldives.jpg" alt="Maldives">
+                <button class="wishlist-toggle-btn" aria-label="Favorite Maldives" data-name="Maldives">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="ai-card-info">
+                <h4>Maldives</h4>
+                <div class="ai-card-price">from <span class="price-val" data-base-price="1499">$1,499</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust & Feature Highlights Strip -->
+    <div class="trust-bar">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="trust-text">
+            <strong>Best Price Guarantee</strong>
+            <span>We match the best prices</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+          <div class="trust-text">
+            <strong>24/7 Travel Support</strong>
+            <span>Always here when you need us</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-lock"></i></div>
+          <div class="trust-text">
+            <strong>Secure Booking</strong>
+            <span>Your data is 100% protected</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="trust-text">
+            <strong>Trusted by Millions</strong>
+            <span>10M+ happy travelers worldwide</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations Section (Expanded with 8 Top Destinations) -->
+  <section class="section destinations-section" id="destinations">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="dest-header-bar">
+        <div>
+          <span class="dest-top-label">EXPLORE TOP DESTINATIONS</span>
+          <h2 class="dest-main-title">Popular Destinations</h2>
+        </div>
+        <a href="#destinations" class="dest-view-all-link">View All Destinations <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- 8 Destinations Grid -->
+      <div class="destinations-cards-grid">
+        
+        <!-- Card 1: Santorini, Greece -->
+        <div class="dest-pop-card" data-dest="Santorini">
+          <div class="dest-pop-img-wrap">
+            <img src="images/santorini.jpg" alt="Santorini, Greece">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Santorini, Greece" aria-label="Favorite Santorini">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Santorini, Greece</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 5 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.8 (1200+)</span>
+              <span class="dest-price-val blue-price price-val" data-base-price="899">$899</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Bali, Indonesia -->
+        <div class="dest-pop-card" data-dest="Bali">
+          <div class="dest-pop-img-wrap">
+            <img src="images/bali.jpg" alt="Bali, Indonesia">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Bali, Indonesia" aria-label="Favorite Bali">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Bali, Indonesia</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 7 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.7 (980+)</span>
+              <span class="dest-price-val green-price price-val" data-base-price="699">$699</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Maldives -->
+        <div class="dest-pop-card" data-dest="Maldives">
+          <div class="dest-pop-img-wrap">
+            <img src="images/maldives.jpg" alt="Maldives">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Maldives" aria-label="Favorite Maldives">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Maldives</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 6 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.9 (1500+)</span>
+              <span class="dest-price-val coral-price price-val" data-base-price="1299">$1299</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Paris, France -->
+        <div class="dest-pop-card" data-dest="Paris">
+          <div class="dest-pop-img-wrap">
+            <img src="images/paris.jpg" alt="Paris, France">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Paris, France" aria-label="Favorite Paris">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Paris, France</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 4 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.6 (870+)</span>
+              <span class="dest-price-val purple-price price-val" data-base-price="499">$499</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Kyoto, Japan -->
+        <div class="dest-pop-card" data-dest="Kyoto">
+          <div class="dest-pop-img-wrap">
+            <img src="images/tokyo.jpg" alt="Kyoto, Japan">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Kyoto, Japan" aria-label="Favorite Kyoto">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Kyoto, Japan</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 6 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.9 (1100+)</span>
+              <span class="dest-price-val teal-price price-val" data-base-price="799">$799</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Dubai, UAE -->
+        <div class="dest-pop-card" data-dest="Dubai">
+          <div class="dest-pop-img-wrap">
+            <img src="images/dubai.jpg" alt="Dubai, UAE">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Dubai, UAE" aria-label="Favorite Dubai">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Dubai, UAE</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 5 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.8 (1350+)</span>
+              <span class="dest-price-val amber-price price-val" data-base-price="1099">$1099</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7: Swiss Alps, Switzerland -->
+        <div class="dest-pop-card" data-dest="Swiss Alps">
+          <div class="dest-pop-img-wrap">
+            <img src="images/swiss.jpg" alt="Swiss Alps, Switzerland">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Swiss Alps, Switzerland" aria-label="Favorite Swiss Alps">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Swiss Alps, Switzerland</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 6 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 5.0 (1850+)</span>
+              <span class="dest-price-val indigo-price price-val" data-base-price="1399">$1399</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8: Rome, Italy -->
+        <div class="dest-pop-card" data-dest="Rome">
+          <div class="dest-pop-img-wrap">
+            <img src="images/rome.jpg" alt="Rome, Italy">
+            <button class="wishlist-toggle-btn pop-wishlist" data-name="Rome, Italy" aria-label="Favorite Rome">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="dest-pop-body">
+            <h3 class="dest-pop-title">Rome, Italy</h3>
+            <div class="dest-pop-row">
+              <span class="dest-duration"><i class="fa-regular fa-clock"></i> 5 Days</span>
+              <span class="dest-from-lbl">from</span>
+            </div>
+            <div class="dest-pop-row">
+              <span class="dest-rating"><i class="fa-solid fa-star text-warning"></i> 4.8 (1420+)</span>
+              <span class="dest-price-val rose-price price-val" data-base-price="749">$749</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive AI Travel Planner Section -->
+  <section class="section ai-planner-section" id="ai-planner">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="badge-accent"><i class="fa-solid fa-microchip"></i> SMART ITINERARIES</span>
+        <h2>AI-Powered Travel Concierge</h2>
+        <p>Tell us your dream vacation style, and our neural engine crafts a tailored day-by-day plan in seconds.</p>
+      </div>
+
+      <div class="ai-planner-card">
+        <div class="ai-planner-inputs">
+          <div class="prompt-presets">
+            <span>Quick Prompts:</span>
+            <button class="preset-chip" data-prompt="7 days romantic getaway in Greece under $2,500">💕 Romantic Greece</button>
+            <button class="preset-chip" data-prompt="10 days culture and tech trip to Tokyo & Kyoto">🌸 Tokyo Culture & Tech</button>
+            <button class="preset-chip" data-prompt="5 days luxury beach escape to Maldives with overwater villa">🏝️ Maldives Luxury</button>
+            <button class="preset-chip" data-prompt="7 days thrilling safari & nature adventure in Kenya">🦁 Kenya Safari</button>
+          </div>
+
+          <div class="ai-input-row">
+            <input type="text" id="ai-prompt-input" placeholder="e.g. 6 days family trip to Paris with museum passes and kid-friendly dining..." aria-label="Travel AI prompt">
+            <button class="btn-primary btn-generate-ai" id="btn-generate-ai">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Plan
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Output Result Box -->
+        <div class="ai-output-wrapper hidden" id="ai-output-box">
+          <div class="ai-output-header">
+            <div class="ai-output-title">
+              <i class="fa-solid fa-circle-check text-success"></i> Customized Itinerary Ready!
+            </div>
+            <button class="btn-sm-outline" id="btn-copy-itinerary"><i class="fa-regular fa-copy"></i> Save Plan</button>
+          </div>
+          <div class="ai-itinerary-content" id="ai-itinerary-text">
+            <!-- Dynamically generated plan content -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Travel Packages -->
+  <section class="section packages-section bg-light" id="packages">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="badge-sub">ALL-INCLUSIVE ADVENTURES</span>
+        <h2>Featured Tour Packages</h2>
+        <p>Flight, luxury stay, guided tours, and dining — curated into effortless packages.</p>
+      </div>
+
+      <div class="packages-grid">
+        <!-- Package 1 -->
+        <div class="package-card">
+          <div class="package-header">
+            <span class="pkg-tag">7 DAYS / 6 NIGHTS</span>
+            <h3>Grand European Odyssey</h3>
+            <p>Paris • Rome • Venice • Zurich</p>
+          </div>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-check text-success"></i> Roundtrip International Flights Included</li>
+            <li><i class="fa-solid fa-check text-success"></i> 5-Star Boutique Hotel Accommodations</li>
+            <li><i class="fa-solid fa-check text-success"></i> Private City Tour Guides & VIP Skip-Line Passes</li>
+            <li><i class="fa-solid fa-check text-success"></i> Daily Gourmet Breakfast & Airport Transfers</li>
+          </ul>
+          <div class="package-footer">
+            <div class="pkg-price">
+              <span class="old-price" data-base-price="2499">$2,499</span>
+              <span class="current-price price-val" data-base-price="1899">$1,899</span>
+            </div>
+            <button class="btn-primary btn-book-package" data-pkg="Grand European Odyssey">Book Package</button>
+          </div>
+        </div>
+
+        <!-- Package 2 (Featured) -->
+        <div class="package-card featured">
+          <div class="featured-ribbon"><i class="fa-solid fa-crown"></i> MOST POPULAR</div>
+          <div class="package-header">
+            <span class="pkg-tag">10 DAYS / 9 NIGHTS</span>
+            <h3>Exotic Bali & Komodo Expedition</h3>
+            <p>Ubud • Seminyak • Nusa Penida • Komodo</p>
+          </div>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-check text-success"></i> Luxury Jungle Villa & Private Pool Suite</li>
+            <li><i class="fa-solid fa-check text-success"></i> Private Yacht Charter to Komodo Island</li>
+            <li><i class="fa-solid fa-check text-success"></i> Floating Breakfast & Spa Wellness Treatments</li>
+            <li><i class="fa-solid fa-check text-success"></i> 24/7 Personal AI Travel Concierge Support</li>
+          </ul>
+          <div class="package-footer">
+            <div class="pkg-price">
+              <span class="old-price" data-base-price="3199">$3,199</span>
+              <span class="current-price price-val" data-base-price="2399">$2,399</span>
+            </div>
+            <button class="btn-primary btn-book-package" data-pkg="Exotic Bali & Komodo Expedition">Book Package</button>
+          </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="package-card">
+          <div class="package-header">
+            <span class="pkg-tag">5 DAYS / 4 NIGHTS</span>
+            <h3>Dubai VIP Luxury Escape</h3>
+            <p>Downtown Dubai • Palm Jumeirah • Desert Resort</p>
+          </div>
+          <ul class="package-features">
+            <li><i class="fa-solid fa-check text-success"></i> 5-Star Burj Al Arab / Atlantis Luxury Stay</li>
+            <li><i class="fa-solid fa-check text-success"></i> Helicopter City Tour & Private Desert Safari</li>
+            <li><i class="fa-solid fa-check text-success"></i> Michelin-Star Dinner Experience</li>
+            <li><i class="fa-solid fa-check text-success"></i> Supercar Airport Pickups & Transfers</li>
+          </ul>
+          <div class="package-footer">
+            <div class="pkg-price">
+              <span class="old-price" data-base-price="2899">$2,899</span>
+              <span class="current-price price-val" data-base-price="2099">$2,099</span>
+            </div>
+            <button class="btn-primary btn-book-package" data-pkg="Dubai VIP Luxury Escape">Book Package</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="badge-sub">REAL TRAVEL STORIES</span>
+        <h2>What Our Travelers Say</h2>
+        <p>Over 10 million adventurers trust GlobalVista for their unforgettable journeys.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "The AI planner created our 7-day Greece itinerary down to hidden beach tavernas. Booking flights and hotels was literally 2 clicks. Flawless experience!"
+          </p>
+          <div class="testimonial-user">
+            <div class="user-avatar">SL</div>
+            <div class="user-info">
+              <strong>Sophia & Liam R.</strong>
+              <span>New York, USA • Traveled to Santorini</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "We saved over $700 on our Bali package compared to other sites. 24/7 support answered our question within 60 seconds when our flight got rescheduled."
+          </p>
+          <div class="testimonial-user">
+            <div class="user-avatar">MC</div>
+            <div class="user-info">
+              <strong>Marcus Chen</strong>
+              <span>London, UK • Traveled to Bali</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "The glassmorphic design and smooth search interface make planning fun again. GlobalVista is now my go-to travel engine for all business and family trips."
+          </p>
+          <div class="testimonial-user">
+            <div class="user-avatar">EA</div>
+            <div class="user-info">
+              <strong>Elena Al-Mansoor</strong>
+              <span>Dubai, UAE • Traveled to Maldives</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter & Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="newsletter-banner">
+      <div class="container newsletter-grid">
+        <div class="newsletter-text">
+          <h3>Get Secret Deals & AI Travel Tips</h3>
+          <p>Join 250,000+ wanderlust subscribers and save up to 40% on luxury getaways.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Enter your email address" required aria-label="Email address for newsletter">
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-main">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="#" class="brand-logo footer-logo">
+            <div class="logo-icon"><i class="fa-solid fa-earth-americas"></i></div>
+            <div class="logo-text">
+              <span class="brand-name text-white">GlobalVista</span>
+              <span class="brand-tagline">Your Journey, Our Expertise</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            GlobalVista is the world's leading AI-powered travel ecosystem. Empowering travelers with instant smart bookings, price guarantees, and 24/7 global support.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#destinations">Popular Destinations</a></li>
+            <li><a href="#packages">Tour Packages</a></li>
+            <li><a href="#ai-planner">AI Itinerary Engine</a></li>
+            <li><a href="#widget">Flight Search</a></li>
+            <li><a href="#widget">Luxury Hotels</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About GlobalVista</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press & Media</a></li>
+            <li><a href="#">Travel Blog</a></li>
+            <li><a href="#">Affiliate Program</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help & Contact</h4>
+          <ul>
+            <li><a href="#">24/7 Customer Support</a></li>
+            <li><a href="#">Booking Cancellation</a></li>
+            <li><a href="#">Price Guarantee Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 GlobalVista Inc. All rights reserved. Crafting extraordinary journeys worldwide.</p>
+        <div class="payment-methods">
+          <span><i class="fa-brands fa-cc-visa"></i></span>
+          <span><i class="fa-brands fa-cc-mastercard"></i></span>
+          <span><i class="fa-brands fa-cc-apple-pay"></i></span>
+          <span><i class="fa-brands fa-cc-paypal"></i></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Results / Booking Modal Dialog -->
+  <div class="modal-overlay hidden" id="booking-modal">
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-header">
+        <div class="modal-badge"><i class="fa-solid fa-plane-departure"></i> CONFIRMED MATCHES</div>
+        <h3 id="modal-title">Live Travel Options Found</h3>
+        <p id="modal-subtitle">Instant booking guaranteed with 100% price match policy.</p>
+      </div>
+
+      <div class="modal-body" id="modal-body-content">
+        <!-- Results populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
